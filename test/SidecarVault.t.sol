@@ -89,16 +89,14 @@ contract SidecarVaultTest is Test {
 
         coin.mint(address(this), SUPPLY);
 
-        pad.set(IQuadra.Launch({
-            creator: address(this), creatorRecipient: address(this), quote: address(stock),
-            token: address(coin), fee: 0x800000, tickSpacing: 200, hooks: address(0xAA)
-        }));
-        vault = new SidecarVault(IQuadra(address(pad)), IERC20(address(coin)));
-        // the launcher points the share at the vault, once
+        // Deployed with no coin at all, the way it will be on chain: the launch does not exist yet.
+        vault = new SidecarVault(IQuadra(address(pad)));
+        // the launcher points the share at the vault, once — then anyone may latch it
         pad.set(IQuadra.Launch({
             creator: address(this), creatorRecipient: address(vault), quote: address(stock),
             token: address(coin), fee: 0x800000, tickSpacing: 200, hooks: address(0xAA)
         }));
+        vault.bind(address(coin));
     }
 
     function _accrue(uint256 q, uint256 c) internal {
@@ -114,17 +112,61 @@ contract SidecarVaultTest is Test {
         assertEq(address(vault.COIN()), address(coin));
     }
 
-    function test_refuses_a_coin_that_was_never_launched() public {
+    function test_bind_refuses_a_coin_that_was_never_launched() public {
+        SidecarVault fresh = new SidecarVault(IQuadra(address(pad)));
         pad.set(IQuadra.Launch(address(0), address(0), address(0), address(0), 0, 0, address(0)));
         vm.expectRevert(SidecarVault.WrongLaunch.selector);
-        new SidecarVault(IQuadra(address(pad)), IERC20(address(coin)));
+        fresh.bind(address(coin));
+    }
+
+    /// 🔴 The thing that makes `bind` a latch and not a back door: it only accepts a coin whose
+    ///    fee share is ALREADY pointed at this vault. A stranger cannot aim it at a coin of their
+    ///    choosing without first owning that launch's share and giving it away to this contract.
+    function test_bind_refuses_a_coin_not_pointed_at_this_vault() public {
+        SidecarVault fresh = new SidecarVault(IQuadra(address(pad)));
+        pad.set(IQuadra.Launch(address(this), address(0xBEEF), address(stock), address(coin), 0x800000, 200, address(0xAA)));
+        vm.expectRevert(SidecarVault.NotPointedHere.selector);
+        vm.prank(bob);
+        fresh.bind(address(coin));
+    }
+
+    function test_bind_happens_once_and_never_again() public {
+        vm.expectRevert(SidecarVault.AlreadyBound.selector);
+        vault.bind(address(coin));
+
+        // not even to the same coin, from anyone
+        vm.prank(bob);
+        vm.expectRevert(SidecarVault.AlreadyBound.selector);
+        vault.bind(address(coin));
+    }
+
+    function test_nothing_works_before_it_is_bound() public {
+        SidecarVault fresh = new SidecarVault(IQuadra(address(pad)));
+        assertFalse(fresh.bound());
+        assertEq(fresh.backing(), 0, "a view answers 0 rather than reverting");
+
+        vm.expectRevert(SidecarVault.NotBound.selector); fresh.pull();
+        vm.expectRevert(SidecarVault.NotBound.selector); fresh.redeem(1e18);
+        vm.expectRevert(SidecarVault.NotBound.selector); fresh.circulating();
+    }
+
+    /// The latch is permissionless: whoever notices may close it, and the result is the same.
+    function test_anyone_may_latch_it() public {
+        SidecarVault fresh = new SidecarVault(IQuadra(address(pad)));
+        pad.set(IQuadra.Launch(address(this), address(fresh), address(stock), address(coin), 0x800000, 200, address(0xAA)));
+        vm.prank(bob);
+        fresh.bind(address(coin));
+        assertEq(address(fresh.COIN()), address(coin));
+        assertEq(address(fresh.QUOTE()), address(stock), "the quote is read, never passed in");
     }
 
     /// 🔴 The guarantee is an absence, so the test is an absence too: the vault must expose no
     ///    function that could move the fee destination, drain it, or approve anyone.
     function test_no_function_can_move_the_money_except_redeem() public {
-        string[8] memory forbidden = [
+        string[10] memory forbidden = [
             "setCreatorRecipient(address,address)",
+            "setCoin(address)",
+            "setQuote(address)",
             "transfer(address,uint256)",
             "approve(address,uint256)",
             "sweep(address)",
@@ -324,9 +366,9 @@ contract SidecarVaultInvariant is Test {
         stock = new Token("NVDAc", 8);
         pad = new FakeFactory();
         coin.mint(address(this), 1e27);
-        pad.set(IQuadra.Launch(address(this), address(this), address(stock), address(coin), 0x800000, 200, address(0xAA)));
-        vault = new SidecarVault(IQuadra(address(pad)), IERC20(address(coin)));
+        vault = new SidecarVault(IQuadra(address(pad)));
         pad.set(IQuadra.Launch(address(this), address(vault), address(stock), address(coin), 0x800000, 200, address(0xAA)));
+        vault.bind(address(coin));
 
         handler = new VaultHandler(vault, coin, stock, pad);
         coin.transfer(address(handler), 1e27);
@@ -388,9 +430,9 @@ contract ReentrancyTest is Test {
         stock = new Token("NVDAc", 8);
         pad = new FakeFactory();
         coin.mint(address(this), 1e27);
-        pad.set(IQuadra.Launch(address(this), address(this), address(stock), address(coin), 0x800000, 200, address(0xAA)));
-        vault = new SidecarVault(IQuadra(address(pad)), IERC20(address(coin)));
+        vault = new SidecarVault(IQuadra(address(pad)));
         pad.set(IQuadra.Launch(address(this), address(vault), address(stock), address(coin), 0x800000, 200, address(0xAA)));
+        vault.bind(address(coin));
         coin.aim(vault);
 
         stock.mint(address(pad), 1000 * 1e8);

@@ -32,10 +32,17 @@ contract SidecarVault {
     address public constant DEAD = 0x000000000000000000000000000000000000dEaD;
 
     IQuadra public immutable FACTORY;
-    /// @notice The coin Quadra minted for this launch.
-    IERC20 public immutable COIN;
-    /// @notice The Coinbase tokenized stock the pool is priced in. Eight decimals.
-    IERC20 public immutable QUOTE;
+
+    /**
+     * @notice The coin, and the stock its pool is priced in. Set ONCE by `bind`, never again.
+     *
+     * 🔴 These are storage rather than immutables so the vault can be deployed BEFORE the coin
+     *    exists. That is not a loosening: `bind` is a latch, not a setter. There is no owner, no
+     *    second call, and no way to reach it except through a coin whose fee share has ALREADY
+     *    been pointed at this exact vault — which only the launcher can do, and only once.
+     */
+    IERC20 public COIN;
+    IERC20 public QUOTE;
 
     /// @notice Every unit of QUOTE this vault has ever collected. Only goes up.
     uint256 public collectedQuote;
@@ -54,25 +61,52 @@ contract SidecarVault {
     ///    making for free when the fix is one slot.
     uint256 private _entered;
 
+    event Bound(address indexed coin, address indexed quote);
+
     error Reentrant();
     error WrongLaunch();
+    error NotBound();
+    error AlreadyBound();
+    error NotPointedHere();
     error ZeroAmount();
     error NothingBacking();
     error TransferFailed();
 
-    /**
-     * @param factory Quadra's LaunchFactoryV3.
-     * @param coin    The launched token. Must already be launched on that factory.
-     * @dev   QUOTE is not passed in. It is READ off the factory's own launch record, so this vault
-     *        cannot be pointed at a stock the pool is not actually priced in — a constructor
-     *        argument would let a typo create a vault that collects one asset and redeems another.
-     */
-    constructor(IQuadra factory, IERC20 coin) {
-        IQuadra.Launch memory l = factory.launches(address(coin));
-        if (l.creator == address(0) || l.token != address(coin)) revert WrongLaunch();
+    /// @param factory Quadra's LaunchFactoryV3. The only address this vault will ever call.
+    constructor(IQuadra factory) {
         FACTORY = factory;
-        COIN = coin;
+    }
+
+    /**
+     * @notice Latch this vault onto the coin whose fee share has been handed to it.
+     *
+     * @dev    Permissionless, and it can only ever succeed once.
+     *
+     *         🔴 THIS IS WHY IT IS NOT A BACK DOOR. The only coin it will accept is one whose
+     *         `creatorRecipient` is ALREADY this vault. Pointing a launch here is something only
+     *         its current recipient can do, and doing it is itself irreversible. So a stranger
+     *         cannot bind this vault to a coin of their choosing: they would first have to own
+     *         the fee share of that launch and give it away to this contract.
+     *
+     *         🔴 And the quote is read off the launch record, never passed in, so the vault cannot
+     *         end up collecting one asset and redeeming another.
+     */
+    function bind(address coin) external {
+        if (address(COIN) != address(0)) revert AlreadyBound();
+        IQuadra.Launch memory l = FACTORY.launches(coin);
+        if (l.creator == address(0) || l.token != coin) revert WrongLaunch();
+        if (l.creatorRecipient != address(this)) revert NotPointedHere();
+        COIN = IERC20(coin);
         QUOTE = IERC20(l.quote);
+        emit Bound(coin, l.quote);
+    }
+
+    /// @notice Whether the vault has found its coin yet.
+    function bound() public view returns (bool) { return address(COIN) != address(0); }
+
+    modifier onlyBound() {
+        if (!bound()) revert NotBound();
+        _;
     }
 
     /**
@@ -85,7 +119,7 @@ contract SidecarVault {
      *         everyone else's payout, and the only way that balance ever moves is the recipient
      *         pulling it.
      */
-    function pull() external returns (uint256 quoteIn, uint256 coinIn) {
+    function pull() external onlyBound returns (uint256 quoteIn, uint256 coinIn) {
         uint256 quoteBefore = QUOTE.balanceOf(address(this));
         uint256 coinBefore = COIN.balanceOf(address(this));
 
@@ -111,12 +145,13 @@ contract SidecarVault {
      *         stock that is backing coins still on sale. Counting it means a redemption pays little
      *         early and more as the pool empties, which is the honest shape.
      */
-    function circulating() public view returns (uint256) {
+    function circulating() public view onlyBound returns (uint256) {
         return COIN.totalSupply() - COIN.balanceOf(DEAD) - COIN.balanceOf(address(this));
     }
 
     /// @notice Units of QUOTE behind one whole COIN, at this instant.
     function backing() external view returns (uint256) {
+        if (!bound()) return 0;
         uint256 c = circulating();
         if (c == 0) return 0;
         return (QUOTE.balanceOf(address(this)) * 1e18) / c;
@@ -131,7 +166,7 @@ contract SidecarVault {
      *         The burn is a transfer to DEAD and it happens BEFORE the payout is sized, so a
      *         redeemer never divides by a supply that still includes their own coins.
      */
-    function redeem(uint256 coinAmount) external returns (uint256 quoteOut) {
+    function redeem(uint256 coinAmount) external onlyBound returns (uint256 quoteOut) {
         if (_entered == 1) revert Reentrant();
         _entered = 1;
         if (coinAmount == 0) revert ZeroAmount();

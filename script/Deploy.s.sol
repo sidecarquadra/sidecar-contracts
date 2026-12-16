@@ -3,43 +3,37 @@ pragma solidity 0.8.26;
 
 import {Script, console} from "forge-std/Script.sol";
 import {SidecarVault} from "../src/SidecarVault.sol";
-import {IQuadra, IERC20} from "../src/interfaces/IQuadra.sol";
+import {IQuadra} from "../src/interfaces/IQuadra.sol";
 
 /**
- * Deploys the vault, and stops.
+ * Deploys the vault empty, and stops.
  *
- * 🔴 It deliberately does NOT call `setCreatorRecipient`. That call is the irreversible one — the
- *    moment it lands, the fee destination can never be moved again by anyone — so it is not
- *    something a script should do on the way past. It prints the exact command and leaves it to a
- *    human who has read the address back.
+ * 🔴 The deployer gets NOTHING. There is no owner, no admin and no privileged role anywhere in
+ *    SidecarVault, so the key that sends this transaction has no more power over the result than
+ *    a stranger does. That is also why a throwaway key is fine here.
+ *
+ * 🔴 It does not call setCreatorRecipient and it does not call bind. Those two are the
+ *    irreversible pair, and they belong to a human who has read the address back.
  */
 contract Deploy is Script {
     IQuadra constant FACTORY = IQuadra(0x006Da367654a487bb277fe25ff54f0fE0f741377);
 
     function run() external {
-        address coin = vm.envAddress("COIN");
-
-        IQuadra.Launch memory l = FACTORY.launches(coin);
-        require(l.token == coin, "that coin was never launched on this factory");
-        console.log("coin            ", coin);
-        console.log("quote (stock)   ", l.quote);
-        console.log("creatorRecipient", l.creatorRecipient);
-
         vm.startBroadcast();
-        SidecarVault vault = new SidecarVault(FACTORY, IERC20(coin));
+        SidecarVault vault = new SidecarVault(FACTORY);
         vm.stopBroadcast();
 
+        console.log("SidecarVault ", address(vault));
+        console.log("bound        ", vault.bound());
         console.log("");
-        console.log("SidecarVault    ", address(vault));
+        console.log("Next, after SIDECAR is launched on Quadra, in this order:");
+        console.log("  1. the launcher hands the fee share over - this cannot be undone:");
+        console.log("     cast send %s \\", address(FACTORY));
+        console.log('       "setCreatorRecipient(address,address)" $COIN %s', address(vault));
+        console.log("  2. anyone closes the latch:");
+        console.log('     cast send %s "bind(address)" $COIN', address(vault));
         console.log("");
-        console.log("Nothing is pointed at it yet. To hand the 80 percent share over - ONCE, FOREVER -");
-        console.log("the CURRENT recipient must send:");
-        console.log("");
-        console.log("  cast send %s \\", address(FACTORY));
-        console.log('    "setCreatorRecipient(address,address)" \\');
-        console.log("    %s %s \\", coin, address(vault));
-        console.log("    --rpc-url base --private-key $PK");
-        console.log("");
-        console.log("After that call no address on earth can move it, including this one.");
+        console.log("bind() only accepts a coin whose creatorRecipient is already this vault,");
+        console.log("so step 2 cannot be aimed anywhere else and cannot happen twice.");
     }
 }

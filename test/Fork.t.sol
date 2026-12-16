@@ -72,16 +72,39 @@ contract ForkTest is Test {
         assertEq(q.quote, GOOGLc, "QDINO is priced in GOOGLc");
     }
 
-    /// The constructor reads the launch record only, so it needs no stand-in at all.
-    function test_the_vault_reads_its_own_quote_off_the_chain() public {
-        SidecarVault vault = new SidecarVault(FACTORY, IERC20(ENERGY));
-        assertEq(address(vault.QUOTE()), NVDAc);
+    /// Deployed empty, latched onto the launch that was handed to it. Both against the real
+    /// factory; neither step touches the stock, so neither needs a stand-in.
+    function test_deploy_empty_then_latch_onto_a_real_launch() public {
+        SidecarVault vault = new SidecarVault(FACTORY);
+        assertFalse(vault.bound(), "deployed with no coin at all");
+
+        // nobody can latch it before the share is pointed at it, not even the launch's own creator
+        IQuadra.Launch memory l = FACTORY.launches(ENERGY);
+        vm.prank(l.creator);
+        vm.expectRevert(SidecarVault.NotPointedHere.selector);
+        vault.bind(ENERGY);
+
+        // the current recipient hands the share over
+        vm.prank(l.creatorRecipient);
+        (bool ok,) = address(FACTORY).call(
+            abi.encodeWithSignature("setCreatorRecipient(address,address)", ENERGY, address(vault))
+        );
+        assertTrue(ok);
+
+        // and now anyone may close the latch
+        vm.prank(address(0xDEAD1));
+        vault.bind(ENERGY);
         assertEq(address(vault.COIN()), ENERGY);
+        assertEq(address(vault.QUOTE()), NVDAc, "the quote is read off the record, never passed in");
+
+        vm.expectRevert(SidecarVault.AlreadyBound.selector);
+        vault.bind(ENERGY);
     }
 
     function test_a_coin_that_was_never_launched_is_refused() public {
+        SidecarVault vault = new SidecarVault(FACTORY);
         vm.expectRevert(SidecarVault.WrongLaunch.selector);
-        new SidecarVault(FACTORY, IERC20(NVDAc));   // a stock is not a launch
+        vault.bind(NVDAc);           // a stock is not a launch
     }
 
     /// `pull` must survive being called against the real factory when nothing has accrued: it is
@@ -100,7 +123,12 @@ contract ForkTest is Test {
      *      to prove this leg is a real transaction on Base.
      */
     function test_the_pull_path_cannot_be_rehearsed_on_a_fork() public {
-        SidecarVault vault = new SidecarVault(FACTORY, IERC20(ENERGY));
+        SidecarVault vault = new SidecarVault(FACTORY);
+        IQuadra.Launch memory l0 = FACTORY.launches(ENERGY);
+        vm.prank(l0.creatorRecipient);
+        (bool aimed,) = address(FACTORY).call(abi.encodeWithSignature("setCreatorRecipient(address,address)", ENERGY, address(vault)));
+        assertTrue(aimed);
+        vault.bind(ENERGY);
 
         vm.expectRevert();
         vault.pull();                       // the real stock: 0xEF, not executable
@@ -124,7 +152,7 @@ contract ForkTest is Test {
         address recipient = before.creatorRecipient;
         assertTrue(recipient != address(0));
 
-        SidecarVault vault = new SidecarVault(FACTORY, IERC20(ENERGY));
+        SidecarVault vault = new SidecarVault(FACTORY);
 
         vm.prank(recipient);
         (bool ok,) = address(FACTORY).call(
