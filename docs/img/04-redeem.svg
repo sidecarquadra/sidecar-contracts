@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="Redeem burns SIDECAR and pays a pro-rata slice of the stock">
+<rect width="900" height="320" fill="#f1ede4"/>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#16314f"/></marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#d2502f"/></marker>
+</defs>
+
+<text x="30" y="34" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" letter-spacing="1.6" fill="#d2502f">REDEEM — THE ONLY DOOR OUT</text>
+
+<rect x="30" y="64" width="150" height="60" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="105" y="90" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">holder</text>
+<text x="105" y="109" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">n SIDECAR</text>
+
+<path d="M180 94 L270 94" stroke="#16314f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+<text x="225" y="86" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">transferFrom</text>
+
+<rect x="270" y="64" width="180" height="60" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="360" y="99" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">SidecarVault</text>
+
+
+<path d="M360 124 L360 176" stroke="#d2502f" stroke-width="1.6" marker-end="url(#ar)" fill="none"/>
+<text x="360" y="142" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">transfer</text>
+
+<rect x="270" y="176" width="180" height="50" fill="#16314f" stroke="#16314f"/>
+<text x="360" y="197" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#f1ede4">0x…dEaD</text>
+<text x="360" y="216" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#cfd9e4">burned, publicly</text>
+
+<path d="M450 94 L560 94" stroke="#16314f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+<text x="505" y="86" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">stock out</text>
+
+<rect x="560" y="64" width="180" height="60" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="650" y="90" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">holder</text>
+<text x="650" y="109" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">pro-rata shares</text>
+<rect x="30" y="248" width="840" height="56" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="46" y="272" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#16314f">out = floor( heldStock × n / circulating )</text>
+<text x="46" y="292" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">circulating = totalSupply − balanceOf(dEaD) − balanceOf(vault)</text>
+<text x="470" y="272" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#d2502f">floored: the dust stays and lifts everyone else</text>
+<text x="470" y="292" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#d2502f">the pool’s balance counts — those coins are on sale</text>
+
+</svg>

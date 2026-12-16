@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-label="Where one trade’s fee goes">
+<rect width="900" height="360" fill="#f1ede4"/>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#16314f"/></marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#d2502f"/></marker>
+</defs>
+
+<text x="30" y="34" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" letter-spacing="1.6" fill="#d2502f">WHERE ONE TRADE’S FEE GOES</text>
+
+<rect x="30" y="60" width="150" height="62" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="105" y="87" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">A trade</text>
+<text x="105" y="106" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">buy or sell</text>
+
+<path d="M180 91 L250 91" stroke="#16314f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+
+
+<rect x="250" y="60" width="180" height="62" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="340" y="87" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">Uniswap v4 pool</text>
+<text x="340" y="106" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">SIDECAR / stock</text>
+
+<path d="M340 122 L340 170" stroke="#16314f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+
+
+<rect x="250" y="170" width="180" height="62" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="340" y="197" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">Quadra hook</text>
+<text x="340" y="216" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">sets the rate only</text>
+<text x="340" y="252" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="10" fill="#5c6670">no returns_delta bits: it cannot</text>
+<text x="340" y="266" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="10" fill="#5c6670">alter the amounts of a swap</text>
+
+<path d="M430 91 L500 91" stroke="#16314f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+<text x="465" y="83" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">collect()</text>
+
+<rect x="500" y="60" width="160" height="62" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="580" y="87" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">LaunchFactoryV3</text>
+<text x="580" y="106" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">splits, then pushes</text>
+
+<path d="M660 78 L740 48" stroke="#d2502f" stroke-width="1.6" marker-end="url(#ar)" fill="none"/>
+<text x="700" y="55" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">80 %</text>
+
+<rect x="740" y="20" width="130" height="56" fill="#16314f" stroke="#16314f"/>
+<text x="805" y="44" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#f1ede4">SidecarVault</text>
+<text x="805" y="63" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#cfd9e4">holds</text>
+
+<path d="M660 91 L740 100" stroke="#16314f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+<text x="700" y="87.5" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">5 %</text>
+
+<rect x="740" y="86" width="130" height="42" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="805" y="112" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">referrer</text>
+
+
+<path d="M660 104 L740 152" stroke="#16314f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+<text x="700" y="120" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">15 %</text>
+
+<rect x="740" y="140" width="130" height="42" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="805" y="166" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">protocol</text>
+
+<text x="30" y="300" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">CREATOR_SHARE_BPS = 8000 · REFERRER_SHARE_BPS = 500 · the protocol takes the remainder</text>
+<text x="30" y="318" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">The fee is paid in BOTH pool currencies: a buy leaves stock, a sell leaves SIDECAR.</text>
+<text x="30" y="336" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#d2502f">collect() is permissionless. Anyone may make the pad pay.</text>
+
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="setCreatorRecipient is a one-way door">
+<rect width="900" height="300" fill="#f1ede4"/>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#16314f"/></marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#d2502f"/></marker>
+</defs>
+
+<text x="30" y="34" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" letter-spacing="1.6" fill="#d2502f">SETCREATORRECIPIENT — A ONE-WAY DOOR</text>
+<text x="30" y="70" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#5c6670">BEFORE</text>
+
+<rect x="30" y="86" width="160" height="56" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="110" y="110" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">launcher</text>
+<text x="110" y="129" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">the recipient</text>
+
+<path d="M190 114 L290 114" stroke="#16314f" stroke-width="1.6" marker-end="url(#a)" fill="none"/>
+<text x="240" y="106" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">may call</text>
+
+<rect x="290" y="86" width="190" height="56" fill="#faf7f0" stroke="#cfc6b2"/>
+<text x="385" y="110" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">setCreatorRecipient</text>
+<text x="385" y="129" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">recipient only</text>
+<text x="30" y="196" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#d2502f">AFTER</text>
+
+<rect x="30" y="212" width="160" height="56" fill="#faf7f0" stroke="#d2502f"/>
+<text x="110" y="236" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">launcher</text>
+<text x="110" y="255" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">refused</text>
+<path d="M190 240 L290 240" stroke="#d2502f" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M232 228 L248 252 M248 228 L232 252" stroke="#d2502f" stroke-width="2"/>
+
+<rect x="290" y="212" width="190" height="56" fill="#faf7f0" stroke="#d2502f"/>
+<text x="385" y="236" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">setCreatorRecipient</text>
+<text x="385" y="255" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">recipient only</text>
+
+<path d="M480 114 L560 170" stroke="#d2502f" stroke-width="1.6" marker-end="url(#ar)" fill="none"/>
+<text x="520" y="134" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">handed over, once</text>
+
+<rect x="560" y="150" width="180" height="70" fill="#16314f" stroke="#16314f"/>
+<text x="650" y="181" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#f1ede4">SidecarVault</text>
+<text x="650" y="200" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#cfd9e4">the only caller left</text>
+<text x="760, " y="0"/>
+<text x="560" y="246" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#d2502f">and it contains no code</text>
+<text x="560" y="262" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#d2502f">that calls that function.</text>
+<text x="30" y="290" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">The guarantee is an absence, not a promise. Proven on the real factory in test/Fork.t.sol.</text>
+
+</svg>
