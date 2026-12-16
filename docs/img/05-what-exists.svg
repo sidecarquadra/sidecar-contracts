@@ -21,7 +21,7 @@
 
 <rect x="50" y="160" width="170" height="52" fill="#faf7f0" stroke="#cfc6b2"/>
 <text x="135" y="182" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">the coin</text>
-<text x="135" y="201" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">1e27, fixed</text>
+<text x="135" y="201" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">9e18 units, fixed</text>
 
 <rect x="240" y="160" width="170" height="52" fill="#faf7f0" stroke="#cfc6b2"/>
 <text x="325" y="182" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#16314f">the v4 pool</text>

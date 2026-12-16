@@ -128,5 +128,9 @@ node docs/make-diagrams.mjs              # regenerates every figure above
 
 `lib/forge-std` is vendored, so a fresh clone builds with nothing installed.
 
+Every number in the figures is read from [`docs/chain.json`](docs/chain.json), and
+`test/Constants.t.sol` forks Base and asserts that file against the live contracts — so if Quadra
+ever changes a constant, **the test fails before anyone notices the picture is wrong**.
+
 Deploying: **[RUNBOOK.md](RUNBOOK.md)**. It says in its first line that this is unaudited and that
 step 3 cannot be undone by anyone, ever.

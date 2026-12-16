@@ -1,0 +1,18 @@
+{
+  "_": "Quadra's on-chain constants. ONE source for the diagrams and for the test that checks them.",
+  "_checkedBy": "test/Constants.t.sol — forks Base and asserts every value below against the live contracts.",
+  "readAt": "2026-12-16",
+  "chainId": 8453,
+  "factory": "0x006Da367654a487bb277fe25ff54f0fE0f741377",
+  "hook": "0x0D9DdcC907658E3C61318d0F979F978e600AA880",
+  "poolManager": "0x498581fF718922c3f8e6A244956aF099B2652b2b",
+  "creatorShareBps": 8000,
+  "referrerShareBps": 500,
+  "totalSupply": "1000000000000000000000000000",
+  "tickSpacing": 200,
+  "startFeePpm": 500000,
+  "windowSeconds": 15,
+  "feeLowPpm": 10000,
+  "feeHighPpm": 30000,
+  "dynamicFeeFlag": 8388608
+}

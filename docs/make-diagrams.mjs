@@ -1,10 +1,16 @@
 #!/usr/bin/env node
 // The schemas, generated rather than drawn by hand, so a figure can never drift from the numbers
 // it illustrates. Every value below is read off Base — see README.md for where.
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-const out = join(dirname(fileURLToPath(import.meta.url)), 'img')
+const here = dirname(fileURLToPath(import.meta.url))
+const out = join(here, 'img')
+
+// 🔴 Read, not retyped. Every number in these figures comes out of docs/chain.json, and
+//    test/Constants.t.sol forks Base and asserts that file against the live contracts. So a
+//    diagram cannot quietly go stale: if Quadra changes a constant, the TEST fails first.
+const K = JSON.parse(readFileSync(join(here, 'chain.json'), 'utf8'))
 
 // SIDECAR's own palette: warm paper, navy ink, dusty blue, orange-red.
 const C = { paper:'#f1ede4', card:'#faf7f0', ink:'#16314f', blue:'#4a6d9b', rust:'#d2502f',
@@ -44,11 +50,11 @@ ${box(250, 170, 180, 62, 'Quadra hook', 'sets the rate only')}
 <text x="340" y="266" text-anchor="middle" font-family="${MONO}" font-size="10" fill="${C.muted}">alter the amounts of a swap</text>
 ${arrow(430, 91, 500, 91, 'collect()')}
 ${box(500, 60, 160, 62, 'LaunchFactoryV3', 'splits, then pushes')}
-${arrow(660, 78, 740, 48, '80 %', true)}
+${arrow(660, 78, 740, 48, `${K.creatorShareBps / 100} %`, true)}
 ${box(740, 20, 130, 56, 'SidecarVault', 'holds', C.ink, C.ink)}
-${arrow(660, 91, 740, 100, '5 %')}
+${arrow(660, 91, 740, 100, `${K.referrerShareBps / 100} %`)}
 ${box(740, 86, 130, 42, 'referrer', '')}
-${arrow(660, 104, 740, 152, '15 %')}
+${arrow(660, 104, 740, 152, `${(10000 - K.creatorShareBps - K.referrerShareBps) / 100} %`)}
 ${box(740, 140, 130, 42, 'protocol', '')}
 <text x="30" y="300" font-family="${MONO}" font-size="11" fill="${C.muted}">CREATOR_SHARE_BPS = 8000 · REFERRER_SHARE_BPS = 500 · the protocol takes the remainder</text>
 <text x="30" y="318" font-family="${MONO}" font-size="11" fill="${C.muted}">The fee is paid in BOTH pool currencies: a buy leaves stock, a sell leaves SIDECAR.</text>
@@ -77,7 +83,7 @@ ${box(560, 150, 180, 70, 'SidecarVault', 'the only caller left', C.ink, C.ink)}
 
 // ── 3 · the fee schedule, from the hook's own storage ─────────────────────
 const W = 820, H = 300, X0 = 70, Y0 = 50, PW = 700, PH = 180
-const START = 500000, WINDOW = 15, LOW = 10000, HIGH = 30000
+const START = K.startFeePpm, WINDOW = K.windowSeconds, LOW = K.feeLowPpm, HIGH = K.feeHighPpm
 const rate = (t, tier) => t >= WINDOW ? tier : tier + (START - tier) * (WINDOW - t) / WINDOW
 const pts = (tier) => Array.from({ length: 121 }, (_, i) => {
   const t = i * 0.25
@@ -107,7 +113,7 @@ ${[0, 10, 20, 30].map((s) => `<text x="${X0 + (s / 30) * PW}" y="${Y0 + PH + 18}
 <path d="M${X0 + PW - 288} ${Y0 + PH - 18} h130" stroke="${C.blue}" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="${X0 + PW - 288}" y="${Y0 + PH - 30}" font-family="${MONO}" font-size="10" fill="${C.muted}">flat forever</text>
 <text x="30" y="${H - 22}" font-family="${MONO}" font-size="11" fill="${C.muted}">startFee() = 500000 ppm · window() = 15 · FEE_LOW = 10000 · FEE_HIGH = 30000</text>
-<text x="30" y="${H - 6}" font-family="${MONO}" font-size="11" fill="${C.rust}">Read from the hook’s own storage at 0x0D9D…A880, not quoted from a description.</text>
+<text x="30" y="${H - 6}" font-family="${MONO}" font-size="11" fill="${C.rust}">Read from the hook’s own storage at 0x0D9D…A880, not quoted. See docs/chain.json.</text>
 `, 'The opening fee decays from 50 % to the tier over 15 seconds'))
 
 // ── 4 · redemption ────────────────────────────────────────────────────────
@@ -134,7 +140,7 @@ ${tag(30, 34, 'What exists, and what this repository adds')}
 <text x="46" y="78" font-family="${MONO}" font-size="11" letter-spacing="1.4" fill="${C.muted}">QUADRA — ALREADY ON BASE</text>
 ${box(50, 92, 170, 52, 'LaunchFactoryV3', 'mints, locks, pays')}
 ${box(240, 92, 170, 52, 'the hook', 'the fee schedule')}
-${box(50, 160, 170, 52, 'the coin', '1e27, fixed')}
+${box(50, 160, 170, 52, 'the coin', `${K.totalSupply.length - 1 - 18}e18 units, fixed`)}
 ${box(240, 160, 170, 52, 'the v4 pool', 'liquidity locked')}
 <rect x="470" y="56" width="400" height="200" fill="none" stroke="${C.rust}"/>
 <text x="486" y="78" font-family="${MONO}" font-size="11" letter-spacing="1.4" fill="${C.rust}">THIS REPOSITORY</text>

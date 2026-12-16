@@ -30,6 +30,6 @@
 <path d="M482 212 h130" stroke="#4a6d9b" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="482" y="200" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="10" fill="#5c6670">flat forever</text>
 <text x="30" y="278" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6670">startFee() = 500000 ppm · window() = 15 · FEE_LOW = 10000 · FEE_HIGH = 30000</text>
-<text x="30" y="294" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#d2502f">Read from the hook’s own storage at 0x0D9D…A880, not quoted from a description.</text>
+<text x="30" y="294" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#d2502f">Read from the hook’s own storage at 0x0D9D…A880, not quoted. See docs/chain.json.</text>
 
 </svg>
